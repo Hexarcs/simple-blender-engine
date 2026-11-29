@@ -1,0 +1,35 @@
+# TEMPLATE de credenciais e caminhos internos do nó de render.
+#
+# Copie este arquivo para credenciais.txt e preencha os valores reais:
+#
+#   cp credenciais.example.txt credenciais.txt
+#   chmod 600 credenciais.txt
+#
+# credenciais.txt está no .gitignore e NÃO deve ser versionado.
+# Este template pode ser versionado porque contém apenas placeholders.
+#
+# Uso nos documentos/comandos:
+#   source ./credenciais.txt
+#
+# Nenhuma senha ou chave privada deve ser armazenada aqui.
+# A chave privada permanece em ~/.ssh/ e não deve ser copiada para o repositório.
+
+SSH_ALIAS="SEU_ALIAS_SSH"
+REMOTE_HOSTNAME="SEU_HOSTNAME"
+REMOTE_TAILSCALE_IP="SEU_IP_TAILSCALE"
+REMOTE_USER="SEU_USUARIO_REMOTO"
+SSH_KEY="$HOME/.ssh/SUA_CHAVE"
+REMOTE_HOME="/home/SEU_USUARIO_REMOTO"
+
+REMOTE_RENDER_DIR="/renderizacoes/cubo_cavaleiro"
+REMOTE_BENCH_DIR="/renderizacoes/cubo_cavaleiro/benchmark_floresta"
+REMOTE_BAR_DIR="/renderizacoes/cubo_cavaleiro/benchmark_bar_pizza"
+REMOTE_BLENDER="/usr/local/bin/blender"
+
+# Exemplo de bloco correspondente em ~/.ssh/config (não versionado):
+# Host SEU_ALIAS_SSH
+#     HostName SEU_HOSTNAME_OU_DNS_TAILSCALE
+#     User SEU_USUARIO_REMOTO
+#     IdentityFile ~/.ssh/SUA_CHAVE
+#     IdentitiesOnly yes
+#     HostKeyAlias SEU_IP_TAILSCALE

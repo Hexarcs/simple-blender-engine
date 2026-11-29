@@ -1,0 +1,38 @@
+# Blender local e downloads
+.blender/
+
+# Artefatos gerados de build/render
+build/
+output/
+benchmarks/**/output/
+*.blend
+*.blend1
+*.mp4
+*.log
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Ambientes locais
+.venv/
+venv/
+
+# Segredos e configurações locais
+/credenciais.txt
+.env
+.env.*
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+.ssh/
+.claude/settings.local.json
+
+# Sistema
+.DS_Store
+tmp/
