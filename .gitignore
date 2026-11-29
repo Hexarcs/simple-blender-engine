@@ -10,6 +10,9 @@ benchmarks/**/output/
 *.mp4
 *.log
 
+# Exceção: cenas versionadas dos projetos (MP4 continua ignorado)
+!projects/**/*.blend
+
 # Python
 __pycache__/
 *.py[cod]
