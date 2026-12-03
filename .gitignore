@@ -38,9 +38,11 @@ id_ed25519*
 .ssh/
 .claude/settings.local.json
 
-# Áudio narrado gerado (regenerável; veja o README)
-*.mp3
+# Áudio: as 25 cenas e a faixa completa do Pay or Die são versionadas.
+# Rascunhos Piper (.wav), testes e a cópia duplicada em public ficam fora.
 *.wav
+projects/Pay_or_die/teste_audio.mp3
+public/videos/pay-or-die/audio/narracao_completa.mp3
 
 # Node / Remotion
 node_modules/

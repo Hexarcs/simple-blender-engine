@@ -61,10 +61,41 @@ chmod 600 .env
 ${EDITOR:-nano} .env      # set ELEVENLABS_API_KEY=sk_...
 ```
 
-For a free, offline draft, use Piper instead and no key is needed. The scripts
-default to a Piper install from a reference project; set `PIPER_BIN` and
-`PIPER_MODEL` in `.env` (see `.env.example`) or pass `--piper-bin` /
-`--piper-model` if yours lives elsewhere.
+The key is only needed when you change the narration: the Pay or Die scene MP3s
+are already versioned. For a free, offline draft, use Piper instead and no key
+is needed. The scripts default to a Piper install from a reference project; set
+`PIPER_BIN` and `PIPER_MODEL` in `.env` (see `.env.example`) or pass
+`--piper-bin` / `--piper-model` if yours lives elsewhere.
+
+### Highly recommended: let an AI agent set up the toolchain
+
+Setting this up by hand is error-prone (system packages, Python venv, MCP
+registration, Blender paths). The recommended path is to open the repository in
+**Claude Code, Codex, or another coding agent** and ask it to install and
+validate everything. You only review the commands and enter any `sudo` password.
+
+The agent should:
+
+- install Remotion locally with `npm install`;
+- install Blender 4.5.9 inside the project at `./.blender/` with
+  `./run.sh install`;
+- configure the Blender MCP connector by following
+  [`SETUP_BLENDER_MCP.md`](SETUP_BLENDER_MCP.md) (install the addon and register
+  the MCP server; restart the agent session afterwards);
+- install and configure the local Piper TTS (Python venv + the
+  `pt_BR-faber-medium` voice) and write `PIPER_BIN` / `PIPER_MODEL` to `.env`.
+
+Suggested prompt:
+
+> Set up this repository end-to-end. Install Remotion locally with `npm
+> install`. Install Blender 4.5.9 inside the project at `./.blender/` with
+> `./run.sh install`. Configure the Blender MCP connector by following
+> `SETUP_BLENDER_MCP.md`: install the addon, register the MCP server, and tell
+> me when to restart the session. Install and configure the local Piper TTS
+> (Python venv + `pt_BR-faber-medium`) and put `PIPER_BIN` and `PIPER_MODEL` in
+> `.env`. Validate with `npm run typecheck`, `npx remotion compositions`,
+> `./.blender/runtime/blender --version`, and a short Piper synthesis. Do not
+> commit `.env`, `credenciais.txt`, or generated media.
 
 ### 2. Write or edit the script
 
@@ -82,7 +113,9 @@ npm run audio:local -- pay-or-die    # Piper (offline, free, one voice)
 
 This writes `public/videos/pay-or-die/audio/*.mp3` (or `.wav` with Piper) and
 rewrites `src/videos/pay-or-die/meta.json`. Existing files ≥ 4 KB are reused;
-add `--force` only when the text changed. Generated audio is ignored by Git.
+add `--force` only when the text changed. The 25 scene MP3s used by this film
+are versioned, so the cut can be rebuilt without new TTS credits. Rerunning the
+TTS step overwrites them; Piper `.wav` drafts and test files stay ignored.
 
 ### 4. Build the four synchronized scenes
 
@@ -517,7 +550,7 @@ was about 4.8× to 5.5× faster for these workloads.
 │   ├── sync_ch1.py … sync_ch4.py          # bpy retiming and camera markers
 │   └── concat-audio.mjs                   # ffmpeg concat list from meta.json
 ├── src/videos/<slug>/                     # video.config.json and meta.json
-├── public/videos/<slug>/audio/            # generated narration (ignored)
+├── public/videos/<slug>/audio/            # Pay or Die narration (versioned)
 ├── .blender/                              # local Blender (generated/ignored)
 ├── build/                                 # generated scene (ignored)
 ├── output/                                # frames and videos (ignored)
@@ -561,7 +594,8 @@ released under **CC0 1.0**. The original license and source notes are in
   `~/.ssh/`. The tracked templates contain only placeholders.
 - The ElevenLabs key belongs in `.env` (mode 600). If a key ever reaches a
   commit, revoke it in the ElevenLabs dashboard and create a new one.
-- Generated `.mp4` videos and `.mp3`/`.wav` narration are ignored by Git;
-  regenerate them with the documented commands.
+- All `.mp4` videos are ignored. The Pay or Die scene MP3s and the complete
+  narration track are versioned; Piper `.wav` drafts, test audio, and other
+  generated media stay ignored.
 - Local rendering does not require root or global package installation.
 - Remote Blender installation requires one-time `sudo`; rendering does not.

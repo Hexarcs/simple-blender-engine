@@ -86,10 +86,41 @@ chmod 600 .env
 ${EDITOR:-nano} .env      # preencha ELEVENLABS_API_KEY=sk_...
 ```
 
-Para um rascunho grátis e offline, use o Piper: não precisa de chave. Os
-scripts apontam por padrão para uma instalação de referência; defina
-`PIPER_BIN` e `PIPER_MODEL` no `.env` (veja `.env.example`) ou passe
-`--piper-bin` / `--piper-model` se a sua estiver em outro lugar.
+A chave só é necessária quando você muda a narração: os MP3 das cenas do Pay or
+Die já estão versionados. Para um rascunho grátis e offline, use o Piper: não
+precisa de chave. Os scripts apontam por padrão para uma instalação de
+referência; defina `PIPER_BIN` e `PIPER_MODEL` no `.env` (veja `.env.example`)
+ou passe `--piper-bin` / `--piper-model` se a sua estiver em outro lugar.
+
+### Altamente recomendável: peça ao agente de IA para montar o toolchain
+
+Montar isso à mão é sujeito a erro (pacotes do sistema, venv do Python,
+registro do MCP, caminhos do Blender). O caminho recomendado é abrir o
+repositório no **Claude Code, Codex ou outro agente de código** e pedir que ele
+instale e valide tudo. Você só revisa os comandos e digita a senha do `sudo`
+quando necessário.
+
+O agente deve:
+
+- instalar o Remotion localmente com `npm install`;
+- instalar o Blender 4.5.9 dentro da pasta com `./run.sh install`;
+- configurar o conector Blender MCP seguindo
+  [`SETUP_BLENDER_MCP.md`](SETUP_BLENDER_MCP.md) (instalar o addon e registrar o
+  servidor MCP; reiniciar a sessão do agente depois);
+- instalar e configurar o Piper TTS local (venv Python + voz
+  `pt_BR-faber-medium`) e gravar `PIPER_BIN` / `PIPER_MODEL` no `.env`.
+
+Prompt sugerido:
+
+> Monte este repositório de ponta a ponta. Instale o Remotion localmente com
+> `npm install`. Instale o Blender 4.5.9 dentro da pasta com
+> `./run.sh install`. Configure o conector Blender MCP seguindo
+> `SETUP_BLENDER_MCP.md`: instale o addon, registre o servidor MCP e me avise
+> quando for preciso reiniciar a sessão. Instale e configure o Piper TTS local
+> (venv Python + `pt_BR-faber-medium`) e grave `PIPER_BIN` e `PIPER_MODEL` no
+> `.env`. Valide com `npm run typecheck`, `npx remotion compositions`,
+> `./.blender/runtime/blender --version` e uma síntese curta do Piper. Não
+> versione `.env`, `credenciais.txt` nem mídia gerada.
 
 ### 2. Escrever ou editar o roteiro
 
@@ -106,8 +137,10 @@ npm run audio:local -- pay-or-die    # Piper (offline, grátis, uma voz)
 
 Isso grava `public/videos/pay-or-die/audio/*.mp3` (ou `.wav` no Piper) e
 reescreve `src/videos/pay-or-die/meta.json`. Arquivos existentes ≥ 4 KB são
-reaproveitados; use `--force` só quando o texto mudar. O áudio gerado é
-ignorado pelo Git.
+reaproveitados; use `--force` só quando o texto mudar. Os 25 MP3 das cenas
+deste filme são versionados, então o corte pode ser remontado sem novos
+créditos de TTS. Rodar o TTS de novo sobrescreve os arquivos; rascunhos Piper
+`.wav` e áudios de teste continuam ignorados.
 
 ### 4. Construir as quatro cenas sincronizadas
 
