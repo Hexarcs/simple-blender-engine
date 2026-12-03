@@ -76,6 +76,9 @@ validate everything. You only review the commands and enter any `sudo` password.
 
 The agent should:
 
+- ensure `ffmpeg` and `ffprobe` are installed **globally on the system**
+  (system package manager, e.g. `sudo apt install ffmpeg`); they are required
+  to measure the narration and encode every chapter;
 - install Remotion locally with `npm install`;
 - install Blender 4.5.9 inside the project at `./.blender/` with
   `./run.sh install`;
@@ -87,9 +90,11 @@ The agent should:
 
 Suggested prompt:
 
-> Set up this repository end-to-end. Install Remotion locally with `npm
-> install`. Install Blender 4.5.9 inside the project at `./.blender/` with
-> `./run.sh install`. Configure the Blender MCP connector by following
+> Set up this repository end-to-end. Install `ffmpeg` and `ffprobe` globally
+> on the system if they are missing, and confirm with `ffmpeg -version`.
+> Install Remotion locally with `npm install`. Install Blender 4.5.9 inside
+> the project at `./.blender/` with `./run.sh install`. Configure the Blender
+> MCP connector by following
 > `SETUP_BLENDER_MCP.md`: install the addon, register the MCP server, and tell
 > me when to restart the session. Install and configure the local Piper TTS
 > (Python venv + `pt_BR-faber-medium`) and put `PIPER_BIN` and `PIPER_MODEL` in

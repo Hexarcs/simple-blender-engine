@@ -102,6 +102,9 @@ quando necessário.
 
 O agente deve:
 
+- garantir que o `ffmpeg` e o `ffprobe` estejam instalados **globalmente no
+  sistema** (pelo gerenciador de pacotes, ex. `sudo apt install ffmpeg`); eles
+  são necessários para medir a narração e codificar cada capítulo;
 - instalar o Remotion localmente com `npm install`;
 - instalar o Blender 4.5.9 dentro da pasta com `./run.sh install`;
 - configurar o conector Blender MCP seguindo
@@ -112,9 +115,11 @@ O agente deve:
 
 Prompt sugerido:
 
-> Monte este repositório de ponta a ponta. Instale o Remotion localmente com
-> `npm install`. Instale o Blender 4.5.9 dentro da pasta com
-> `./run.sh install`. Configure o conector Blender MCP seguindo
+> Monte este repositório de ponta a ponta. Instale o `ffmpeg` e o `ffprobe`
+> globalmente no sistema se não existirem e confirme com `ffmpeg -version`.
+> Instale o Remotion localmente com `npm install`. Instale o Blender 4.5.9
+> dentro da pasta com `./run.sh install`. Configure o conector Blender MCP
+> seguindo
 > `SETUP_BLENDER_MCP.md`: instale o addon, registre o servidor MCP e me avise
 > quando for preciso reiniciar a sessão. Instale e configure o Piper TTS local
 > (venv Python + `pt_BR-faber-medium`) e grave `PIPER_BIN` e `PIPER_MODEL` no
