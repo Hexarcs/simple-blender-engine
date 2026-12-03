@@ -29,12 +29,24 @@ venv/
 /credenciais.txt
 .env
 .env.*
+# O template versionado (sem valores reais) é permitido
+!.env.example
 *.pem
 *.key
 id_rsa*
 id_ed25519*
 .ssh/
 .claude/settings.local.json
+
+# Áudio narrado gerado (regenerável; veja o README)
+*.mp3
+*.wav
+
+# Node / Remotion
+node_modules/
+out/
+.remotion/
+*.tsbuildinfo
 
 # Sistema
 .DS_Store

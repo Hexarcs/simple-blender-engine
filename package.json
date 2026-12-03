@@ -1,0 +1,29 @@
+{
+  "name": "videos-blender-hexarcs",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Remotion local para a pasta de vídeos Blender da Hexarcs.",
+  "type": "module",
+  "scripts": {
+    "start": "remotion studio src/index.ts",
+    "studio": "remotion studio src/index.ts",
+    "compositions": "remotion compositions src/index.ts",
+    "render": "remotion render src/index.ts HelloRemotion out/hello-remotion.mp4",
+    "audio": "node scripts/generate-audio.mjs",
+    "audio:local": "node scripts/generate-audio.mjs --engine=piper",
+    "audio:elevenlabs": "node scripts/generate-audio.mjs --engine=elevenlabs",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@elevenlabs/elevenlabs-js": "^2.81.0",
+    "@remotion/cli": "4.0.547",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.547"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.2",
+    "@types/react-dom": "19.2.2",
+    "typescript": "5.9.3"
+  }
+}

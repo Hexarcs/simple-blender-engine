@@ -21,6 +21,192 @@ cabin and a bar interior with four characters and a pizza. See
 - Forest and bar/pizza benchmark scenes.
 - Optional remote rendering on a Linux GPU node.
 - No Python packages outside the standard library and Blender's bundled `bpy`.
+- **Pay or Die**, a four-chapter short film with a 25-scene narration track,
+  synchronized Blender scenes, and a Remotion/ElevenLabs/Piper audio pipeline.
+
+## Pay or Die — full short-film workflow
+
+`projects/Pay_or_die/` is a complete **3 min 43 s** short built from four
+Blender chapters and 25 narration scenes. The pipeline produces
+`projects/Pay_or_die/pague_ou_morra.mp4` at **1280×720, 24 fps, 5,366 frames**,
+H.264/AAC. The same steps work for any new film.
+
+### Core principle: audio is the master clock
+
+Narration is generated first and measured with `ffprobe`. Each scene gets a
+duration in frames and an accumulated `startFrame` in `meta.json`; the Blender
+scenes are then retimed to those numbers. Never hand-edit frame counts — change
+the script and regenerate the audio.
+
+```text
+roteiro (video.config.json)
+   └─ TTS (ElevenLabs or Piper)
+        └─ ffprobe measures every file
+             └─ meta.json: seconds → frames → startFrame
+                  └─ sync_chN.py retimes the .blend and sets camera markers
+                       └─ render 4 chapters → concat → mux narration
+```
+
+### 1. Prerequisites
+
+- Blender 4.5.9 — local `./.blender/` or the remote GPU node (see
+  [`REMOTE_RENDER.md`](REMOTE_RENDER.md)).
+- Node.js 18+ and `npm install`.
+- `ffmpeg` and `ffprobe` on `PATH`.
+- For the final voice, an ElevenLabs key in an untracked `.env`:
+
+```bash
+cp .env.example .env
+chmod 600 .env
+${EDITOR:-nano} .env      # set ELEVENLABS_API_KEY=sk_...
+```
+
+For a free, offline draft, use Piper instead and no key is needed. The scripts
+default to a Piper install from a reference project; set `PIPER_BIN` and
+`PIPER_MODEL` in `.env` (see `.env.example`) or pass `--piper-bin` /
+`--piper-model` if yours lives elsewhere.
+
+### 2. Write or edit the script
+
+The script lives in `src/videos/pay-or-die/video.config.json`. Every entry in
+`scenes[]` has an `id`, a `speaker`, an optional `voiceId`, and the `narration`
+text. The config sets `fps` (24) and `paddingFrames` (6); it does **not** store
+durations.
+
+### 3. Generate and measure the narration
+
+```bash
+npm run audio -- pay-or-die          # ElevenLabs (uses credits; caches MP3s)
+npm run audio:local -- pay-or-die    # Piper (offline, free, one voice)
+```
+
+This writes `public/videos/pay-or-die/audio/*.mp3` (or `.wav` with Piper) and
+rewrites `src/videos/pay-or-die/meta.json`. Existing files ≥ 4 KB are reused;
+add `--force` only when the text changed. Generated audio is ignored by Git.
+
+### 4. Build the four synchronized scenes
+
+Each chapter has a source `.blend` and a `bpy` synchronization script. The
+script sets 24 fps, 1280×720, camera markers, retimed actions, and saves a
+`*_sync.blend` file next to the source scene.
+
+| Chapter | Source `.blend` | Sync script | Frames |
+|---|---|---|---:|
+| 1. The tax notice | `projects/burocratic_harassment/burocratic_harassment.blend` | `scripts/sync_ch1.py` | 1,377 |
+| 2. The police | `projects/police_coercion/police_coercion.blend` | `scripts/sync_ch2.py` | 1,399 |
+| 3. The tanks | `projects/house_tank_repel/market_tanks.blend` | `scripts/sync_ch3.py` | 927 |
+| 4. The bombing | `projects/house_bomb/house_bomb_sunset.blend` | `scripts/sync_ch4.py` | 1,663 |
+
+```bash
+for n in 1 2 3 4; do
+  case $n in
+    1) src=projects/burocratic_harassment/burocratic_harassment.blend ;;
+    2) src=projects/police_coercion/police_coercion.blend ;;
+    3) src=projects/house_tank_repel/market_tanks.blend ;;
+    4) src=projects/house_bomb/house_bomb_sunset.blend ;;
+  esac
+  ./.blender/runtime/blender -b "$src" --python "scripts/sync_ch$n.py"
+done
+```
+
+On a remote node, replace `./.blender/runtime/blender` with
+`/usr/local/bin/blender` and copy the `*_sync.blend` files.
+
+### 5. Render and encode each chapter
+
+The sync scripts leave the scene on PNG output. Render to a temporary folder
+and encode H.264. Update the `blends` list if you rename a chapter.
+
+```bash
+blends=(
+  projects/burocratic_harassment/burocratic_harassment_sync.blend
+  projects/police_coercion/police_coercion_sync.blend
+  projects/house_tank_repel/market_tanks_sync.blend
+  projects/house_bomb/house_bomb_sunset_sync.blend
+)
+for i in 0 1 2 3; do
+  n=$((i + 1))
+  out=/tmp/pay_or_die/ch$n
+  mkdir -p "$out"
+  ./.blender/runtime/blender -b "${blends[$i]}" -o "$out/frame_" -a
+  ffmpeg -y -framerate 24 -start_number 1 -i "$out/frame_%04d.png" \
+    -c:v libx264 -preset medium -crf 18 -pix_fmt yuv420p \
+    -movflags +faststart -an "projects/Pay_or_die/chapters/ch$n.mp4"
+done
+```
+
+### 6. Concatenate the chapters
+
+```bash
+(cd projects/Pay_or_die/chapters && \
+  ffmpeg -y -f concat -safe 0 -i concat.txt -c copy video_completo.mp4)
+```
+
+`concat.txt` lists `ch1.mp4` … `ch4.mp4` relative to its own folder. The result
+is 5,366 frames / 223.58 s.
+
+### 7. Concatenate the narration and mux it
+
+The film has an **80-frame (3.333 s) silent intro**: the tax car arrives before
+the first line. Build one narration track in `meta.json` order, padding every
+scene with silence to its `durationInFrames / fps` (so the track is exactly
+`totalFrames / fps` seconds), then delay it by 3.333 s:
+
+```bash
+node scripts/concat-audio.mjs pay-or-die \
+  projects/Pay_or_die/narracao_completa.mp3
+
+ffmpeg -y -i projects/Pay_or_die/chapters/video_completo.mp4 \
+  -itsoffset 3.333 -i projects/Pay_or_die/narracao_completa.mp3 \
+  -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 192k -shortest \
+  projects/Pay_or_die/pague_ou_morra.mp4
+```
+
+Optional social exports (for example a 1080×1920 vertical cut at 1.3× speed)
+are generated locally from this master. All `.mp4` files are ignored by Git;
+only scripts, `.blend` sources, and documents are versioned.
+
+### Vibe-coding a new film
+
+You do not need to edit Blender by hand. Describe the result and let a coding
+agent write the `bpy` scripts and the JSON. Good prompts name the geometry,
+characters, lighting, frame rate, and camera beats, and ask for reproducible
+scripts (one build script per scene, one sync script per chapter).
+
+**Ask for the scene**
+
+> Build a new Blender scene under `projects/my_story/` using a `bpy` script
+> saved as `scripts/build_my_story.py`. Include [setting, props, and characters
+> from `assets/characters/kaykit-adventurers/`], [lighting and mood], and a
+> ground plane. Save the `.blend`, set 1280×720, 24 fps, Eevee, and make the
+> script idempotent so the scene can be rebuilt from scratch.
+
+**Ask for animation and camera changes**
+
+> Write `scripts/sync_my_story.py` for `projects/my_story/my_story.blend`.
+> Set 24 fps and 1280×720, then create these camera beats: frames 1–80 wide
+> shot, 81–260 two-shot at the door, 261–520 close-up on the merchant, 521–700
+> insert of the paper. Use `TRACK_TO` cameras and timeline markers for every
+> cut, retime the existing actions to those ranges, and save
+> `my_story_sync.blend`. Keep the audio as the master clock.
+
+**Ask for a script that fits your idea**
+
+> Write a 3–4 minute short about [your idea]. Use one narrator and two
+> characters with distinct voices. Keep the tone [dry / ironic / warm]. Output
+> a `video.config.json` with `fps: 24`, `paddingFrames: 6`, and a `scenes[]`
+> array where each scene has `id`, `speaker`, `voiceId`, and `narration`. Do
+> not invent durations; the TTS step measures them. Then run
+> `npm run audio:local -- <slug>` so I can hear a free draft before spending
+> ElevenLabs credits.
+
+**Iterate cheaply**
+
+1. Generate a free Piper draft (`npm run audio:local -- <slug>`).
+2. Render only the changed 3–5 seconds to check timing.
+3. Adjust camera markers or gestures in the sync script.
+4. When the cut works, regenerate with ElevenLabs, render the final chapters,
+   concatenate, and mux the narration.
 
 ## Requirements
 
@@ -320,11 +506,26 @@ was about 4.8× to 5.5× faster for these workloads.
 │   └── bar_pizza/
 ├── deploy/                                # remote setup/render references
 ├── engine/                                # generation, CLI, render, encoding
+├── projects/
+│   ├── Pay_or_die/                        # four chapters, script, and docs
+│   ├── burocratic_harassment/             # chapter 1 source scenes
+│   ├── police_coercion/                   # chapter 2 source scenes
+│   ├── house_tank_repel/                  # chapter 3 source scenes
+│   └── house_bomb/                        # chapter 4 source scenes
+├── scripts/                               # audio, sync, and concat helpers
+│   ├── generate-audio.mjs                 # ElevenLabs / Piper + ffprobe
+│   ├── sync_ch1.py … sync_ch4.py          # bpy retiming and camera markers
+│   └── concat-audio.mjs                   # ffmpeg concat list from meta.json
+├── src/videos/<slug>/                     # video.config.json and meta.json
+├── public/videos/<slug>/audio/            # generated narration (ignored)
 ├── .blender/                              # local Blender (generated/ignored)
 ├── build/                                 # generated scene (ignored)
 ├── output/                                # frames and videos (ignored)
+├── .env.example                           # tracked key template (no values)
+├── .env                                   # real key (ignored, never commit)
 ├── credenciais.example.txt                # tracked credentials template
 ├── credenciais.txt                        # real data (ignored, never commit)
+├── package.json                           # Remotion and audio scripts
 ├── README.pt-BR.md                        # Portuguese README
 ├── REMOTE_RENDER.md                       # remote runbook (Portuguese)
 ├── CLAUDE.md                              # internal agent context
@@ -356,7 +557,11 @@ released under **CC0 1.0**. The original license and source notes are in
 
 ## Security
 
-- Never commit `credenciais.txt`, private keys, or anything under `~/.ssh/`.
-- The template `credenciais.example.txt` contains only placeholders.
+- Never commit `credenciais.txt`, `.env`, private keys, or anything under
+  `~/.ssh/`. The tracked templates contain only placeholders.
+- The ElevenLabs key belongs in `.env` (mode 600). If a key ever reaches a
+  commit, revoke it in the ElevenLabs dashboard and create a new one.
+- Generated `.mp4` videos and `.mp3`/`.wav` narration are ignored by Git;
+  regenerate them with the documented commands.
 - Local rendering does not require root or global package installation.
 - Remote Blender installation requires one-time `sudo`; rendering does not.

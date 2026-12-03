@@ -1,0 +1,158 @@
+{
+  "id": "PayOrDie",
+  "slug": "pay-or-die",
+  "title": "Pay or Die — narração",
+  "width": 1280,
+  "height": 720,
+  "fps": 24,
+  "paddingFrames": 6,
+  "audioDir": "videos/pay-or-die/audio",
+  "metaFile": "src/videos/pay-or-die/meta.json",
+  "voice": {
+    "id": "JBFqnCBsd6RMkjVDRZzb",
+    "model": "eleven_multilingual_v2"
+  },
+  "outro": {
+    "frames": 0
+  },
+  "scenes": [
+    {
+      "id": "d01_notificado",
+      "speaker": "BUROCRATA",
+      "voiceId": "onwK4e9ZLuTAKqWW03F9",
+      "narration": "Boa tarde. O senhor está sendo notificado."
+    },
+    {
+      "id": "d02_paguei",
+      "speaker": "COMERCIANTE",
+      "voiceId": "iP95p4xoKVk53GoZ742B",
+      "narration": "Notificado do quê? Eu paguei tudo."
+    },
+    {
+      "id": "d03_taxas",
+      "speaker": "BUROCRATA",
+      "voiceId": "onwK4e9ZLuTAKqWW03F9",
+      "narration": "Pagou o mês passado. Este mês tem a taxa de funcionamento, a taxa de fiscalização, a taxa de iluminação, a taxa de calçada e a taxa da taxa."
+    },
+    {
+      "id": "d04_taxa_da_taxa",
+      "speaker": "COMERCIANTE",
+      "voiceId": "iP95p4xoKVk53GoZ742B",
+      "narration": "Taxa da taxa?"
+    },
+    {
+      "id": "d05_assine",
+      "speaker": "BUROCRATA",
+      "voiceId": "onwK4e9ZLuTAKqWW03F9",
+      "narration": "É para custear a arrecadação da taxa. Está tudo aqui. Assine."
+    },
+    {
+      "id": "d06_assalto",
+      "speaker": "COMERCIANTE",
+      "voiceId": "iP95p4xoKVk53GoZ742B",
+      "narration": "Isso não é imposto. Isso é assalto com carimbo."
+    },
+    {
+      "id": "d07_e_a_lei",
+      "speaker": "BUROCRATA",
+      "voiceId": "onwK4e9ZLuTAKqWW03F9",
+      "narration": "É a lei."
+    },
+    {
+      "id": "d08_lei_assalto",
+      "speaker": "COMERCIANTE",
+      "voiceId": "iP95p4xoKVk53GoZ742B",
+      "narration": "Então a lei é assalto."
+    },
+    {
+      "id": "d09_ouvidos",
+      "speaker": "BUROCRATA",
+      "voiceId": "onwK4e9ZLuTAKqWW03F9",
+      "narration": "Cuidado com as palavras. O Estado tem ouvidos grandes."
+    },
+    {
+      "id": "d10_porta",
+      "speaker": "COMERCIANTE",
+      "voiceId": "iP95p4xoKVk53GoZ742B",
+      "narration": "E eu tenho uma porta. Pode ir."
+    },
+    {
+      "id": "d11_recusando",
+      "speaker": "BUROCRATA",
+      "voiceId": "onwK4e9ZLuTAKqWW03F9",
+      "narration": "O senhor está recusando?"
+    },
+    {
+      "id": "d12_estou",
+      "speaker": "COMERCIANTE",
+      "voiceId": "iP95p4xoKVk53GoZ742B",
+      "narration": "Estou."
+    },
+    {
+      "id": "d13_outro_jeito",
+      "speaker": "BUROCRATA",
+      "voiceId": "onwK4e9ZLuTAKqWW03F9",
+      "narration": "Então o senhor vai pagar de outro jeito."
+    },
+    {
+      "id": "n01_o_nao",
+      "speaker": "NARRADOR",
+      "narration": "O carro da Receita Federal foi embora. O papel ficou. E o \"não\" do comerciante ficou ecoando no meio do campo, como se fosse possível dizer não ao Estado e continuar vendendo arroz."
+    },
+    {
+      "id": "n02_escala",
+      "speaker": "NARRADOR",
+      "narration": "O Estado não discute. O Estado escala. No dia seguinte, o mercado amanheceu cercado. Quatro viaturas. Oito policiais. Capacetes, coturnos, aquela paciência de quem já sabe o roteiro. Ninguém veio comprar nada."
+    },
+    {
+      "id": "n03_canhao",
+      "speaker": "NARRADOR",
+      "narration": "Mas o comerciante tinha um segredo no telhado. Uma bomba d'água velha, de ferro e madeira, com um barril azul. Ele chamava de canhão."
+    },
+    {
+      "id": "n04_agua",
+      "speaker": "NARRADOR",
+      "narration": "Quando o canhão disparou, não saiu chumbo. Saiu água azul. Daquelas que não molham a roupa: molham a consciência. Quem era atingido ficava azul da cabeça aos pés. E, azul, o policial enxergava."
+    },
+    {
+      "id": "n05_policiais",
+      "speaker": "NARRADOR",
+      "narration": "Um por um, os oito olharam para o papel que estavam defendendo. Olharam para o homem de avental verde. Viram a besteira que estavam fazendo. Viraram as costas, entraram nos carros e foram embora. O comerciante ergueu os braços. Sorriu. Achou que tinha vencido o Estado."
+    },
+    {
+      "id": "n06_escada",
+      "speaker": "NARRADOR",
+      "narration": "Mas o Estado não tem um andar. Tem escada. No dia seguinte, vieram os tanques. Seis. Um em cada direção, como se o mercado fosse um país e o país tivesse declarado guerra a uma horta."
+    },
+    {
+      "id": "n07_tanques",
+      "speaker": "NARRADOR",
+      "narration": "O canhão fez o que sabia fazer. Jato azul, um por um. Cada tanque ficou azul, girou sobre as esteiras e foi embora. O comerciante comemorou de novo."
+    },
+    {
+      "id": "n08_limite",
+      "speaker": "NARRADOR",
+      "narration": "E é aqui que a história costuma enganar a gente: a resistência funciona. A água vence a polícia. A água vence o tanque. Você começa a achar que existe um limite para o que o Estado manda. Não existe."
+    },
+    {
+      "id": "n09_aviao",
+      "speaker": "NARRADOR",
+      "narration": "Porque, quando o chão falha, o Estado não manda mais gente pelo chão. Ele sobe. Veio o avião. Um monomotor vermelho, de hélice, desses que parecem de brinquedo. O canhão girou, mirou, tentou. Água não alcança céu. O avião passou baixo, soltou uma bomba e foi embora. Só uma."
+    },
+    {
+      "id": "n10_caveira",
+      "speaker": "NARRADOR",
+      "narration": "O mercado virou fumaça. Do buraco no telhado subiu uma caveira enorme, feita de fumaça, com olhos arregalados e dentes de desenho animado — o Estado não perde a piada nem quando mata. E na calçada, entre as prateleiras caídas, ficou o dono do mercado. Sem o chapéu. Sem o mercado. Sem o \"não\"."
+    },
+    {
+      "id": "n11_conta",
+      "speaker": "NARRADOR",
+      "narration": "Você pode ter um canhão de água mágico. Pode derrotar a polícia. Pode derrotar os tanques. Pode até achar que está ganhando. Mas o Estado tem um avião. O avião tem uma bomba. E a bomba não tem discernimento. Ela não fica azul. Ela não vira as costas. A conta sempre chega. Pague ou morra."
+    },
+    {
+      "id": "n12_bitcoin",
+      "speaker": "NARRADOR",
+      "narration": "A não ser que você pare de pagar com o dinheiro que eles imprimem. Bitcoin resolve isso!"
+    }
+  ]
+}

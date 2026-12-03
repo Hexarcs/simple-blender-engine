@@ -1,0 +1,272 @@
+{
+  "schemaVersion": 2,
+  "slug": "pay-or-die",
+  "title": "Pay or Die — narração",
+  "fps": 24,
+  "paddingFrames": 6,
+  "outroFrames": 0,
+  "engine": "elevenlabs",
+  "modelId": "eleven_multilingual_v2",
+  "voiceId": "JBFqnCBsd6RMkjVDRZzb",
+  "voices": [
+    "onwK4e9ZLuTAKqWW03F9",
+    "iP95p4xoKVk53GoZ742B",
+    "JBFqnCBsd6RMkjVDRZzb"
+  ],
+  "generatedAt": "2026-12-03T00:06:38.345Z",
+  "narrationFrames": 5286,
+  "totalFrames": 5286,
+  "totalSeconds": 220.25,
+  "scenes": [
+    {
+      "id": "d01_notificado",
+      "speaker": "BUROCRATA",
+      "file": "videos/pay-or-die/audio/d01_notificado.mp3",
+      "durationSeconds": 2.952,
+      "durationInFrames": 77,
+      "voiceId": "onwK4e9ZLuTAKqWW03F9",
+      "startFrame": 0,
+      "startSeconds": 0
+    },
+    {
+      "id": "d02_paguei",
+      "speaker": "COMERCIANTE",
+      "file": "videos/pay-or-die/audio/d02_paguei.mp3",
+      "durationSeconds": 2.168,
+      "durationInFrames": 59,
+      "voiceId": "iP95p4xoKVk53GoZ742B",
+      "startFrame": 77,
+      "startSeconds": 3.208
+    },
+    {
+      "id": "d03_taxas",
+      "speaker": "BUROCRATA",
+      "file": "videos/pay-or-die/audio/d03_taxas.mp3",
+      "durationSeconds": 12.147,
+      "durationInFrames": 298,
+      "voiceId": "onwK4e9ZLuTAKqWW03F9",
+      "startFrame": 136,
+      "startSeconds": 5.667
+    },
+    {
+      "id": "d04_taxa_da_taxa",
+      "speaker": "COMERCIANTE",
+      "file": "videos/pay-or-die/audio/d04_taxa_da_taxa.mp3",
+      "durationSeconds": 1.149,
+      "durationInFrames": 34,
+      "voiceId": "iP95p4xoKVk53GoZ742B",
+      "startFrame": 434,
+      "startSeconds": 18.083
+    },
+    {
+      "id": "d05_assine",
+      "speaker": "BUROCRATA",
+      "file": "videos/pay-or-die/audio/d05_assine.mp3",
+      "durationSeconds": 4.545,
+      "durationInFrames": 116,
+      "voiceId": "onwK4e9ZLuTAKqWW03F9",
+      "startFrame": 468,
+      "startSeconds": 19.5
+    },
+    {
+      "id": "d06_assalto",
+      "speaker": "COMERCIANTE",
+      "file": "videos/pay-or-die/audio/d06_assalto.mp3",
+      "durationSeconds": 3.004,
+      "durationInFrames": 79,
+      "voiceId": "iP95p4xoKVk53GoZ742B",
+      "startFrame": 584,
+      "startSeconds": 24.333
+    },
+    {
+      "id": "d07_e_a_lei",
+      "speaker": "BUROCRATA",
+      "file": "videos/pay-or-die/audio/d07_e_a_lei.mp3",
+      "durationSeconds": 0.862,
+      "durationInFrames": 27,
+      "voiceId": "onwK4e9ZLuTAKqWW03F9",
+      "startFrame": 663,
+      "startSeconds": 27.625
+    },
+    {
+      "id": "d08_lei_assalto",
+      "speaker": "COMERCIANTE",
+      "file": "videos/pay-or-die/audio/d08_lei_assalto.mp3",
+      "durationSeconds": 1.437,
+      "durationInFrames": 41,
+      "voiceId": "iP95p4xoKVk53GoZ742B",
+      "startFrame": 690,
+      "startSeconds": 28.75
+    },
+    {
+      "id": "d09_ouvidos",
+      "speaker": "BUROCRATA",
+      "file": "videos/pay-or-die/audio/d09_ouvidos.mp3",
+      "durationSeconds": 3.605,
+      "durationInFrames": 93,
+      "voiceId": "onwK4e9ZLuTAKqWW03F9",
+      "startFrame": 731,
+      "startSeconds": 30.458
+    },
+    {
+      "id": "d10_porta",
+      "speaker": "COMERCIANTE",
+      "file": "videos/pay-or-die/audio/d10_porta.mp3",
+      "durationSeconds": 1.75,
+      "durationInFrames": 49,
+      "voiceId": "iP95p4xoKVk53GoZ742B",
+      "startFrame": 824,
+      "startSeconds": 34.333
+    },
+    {
+      "id": "d11_recusando",
+      "speaker": "BUROCRATA",
+      "file": "videos/pay-or-die/audio/d11_recusando.mp3",
+      "durationSeconds": 1.75,
+      "durationInFrames": 49,
+      "voiceId": "onwK4e9ZLuTAKqWW03F9",
+      "startFrame": 873,
+      "startSeconds": 36.375
+    },
+    {
+      "id": "d12_estou",
+      "speaker": "COMERCIANTE",
+      "file": "videos/pay-or-die/audio/d12_estou.mp3",
+      "durationSeconds": 0.862,
+      "durationInFrames": 27,
+      "voiceId": "iP95p4xoKVk53GoZ742B",
+      "startFrame": 922,
+      "startSeconds": 38.417
+    },
+    {
+      "id": "d13_outro_jeito",
+      "speaker": "BUROCRATA",
+      "file": "videos/pay-or-die/audio/d13_outro_jeito.mp3",
+      "durationSeconds": 2.456,
+      "durationInFrames": 65,
+      "voiceId": "onwK4e9ZLuTAKqWW03F9",
+      "startFrame": 949,
+      "startSeconds": 39.542
+    },
+    {
+      "id": "n01_o_nao",
+      "speaker": "NARRADOR",
+      "file": "videos/pay-or-die/audio/n01_o_nao.mp3",
+      "durationSeconds": 11.52,
+      "durationInFrames": 283,
+      "voiceId": "JBFqnCBsd6RMkjVDRZzb",
+      "startFrame": 1014,
+      "startSeconds": 42.25
+    },
+    {
+      "id": "n02_escala",
+      "speaker": "NARRADOR",
+      "file": "videos/pay-or-die/audio/n02_escala.mp3",
+      "durationSeconds": 14.89,
+      "durationInFrames": 364,
+      "voiceId": "JBFqnCBsd6RMkjVDRZzb",
+      "startFrame": 1297,
+      "startSeconds": 54.042
+    },
+    {
+      "id": "n03_canhao",
+      "speaker": "NARRADOR",
+      "file": "videos/pay-or-die/audio/n03_canhao.mp3",
+      "durationSeconds": 8.856,
+      "durationInFrames": 219,
+      "voiceId": "JBFqnCBsd6RMkjVDRZzb",
+      "startFrame": 1661,
+      "startSeconds": 69.208
+    },
+    {
+      "id": "n04_agua",
+      "speaker": "NARRADOR",
+      "file": "videos/pay-or-die/audio/n04_agua.mp3",
+      "durationSeconds": 14.942,
+      "durationInFrames": 365,
+      "voiceId": "JBFqnCBsd6RMkjVDRZzb",
+      "startFrame": 1880,
+      "startSeconds": 78.333
+    },
+    {
+      "id": "n05_policiais",
+      "speaker": "NARRADOR",
+      "file": "videos/pay-or-die/audio/n05_policiais.mp3",
+      "durationSeconds": 18.521,
+      "durationInFrames": 451,
+      "voiceId": "JBFqnCBsd6RMkjVDRZzb",
+      "startFrame": 2245,
+      "startSeconds": 93.542
+    },
+    {
+      "id": "n06_escada",
+      "speaker": "NARRADOR",
+      "file": "videos/pay-or-die/audio/n06_escada.mp3",
+      "durationSeconds": 12.852,
+      "durationInFrames": 315,
+      "voiceId": "JBFqnCBsd6RMkjVDRZzb",
+      "startFrame": 2696,
+      "startSeconds": 112.333
+    },
+    {
+      "id": "n07_tanques",
+      "speaker": "NARRADOR",
+      "file": "videos/pay-or-die/audio/n07_tanques.mp3",
+      "durationSeconds": 10.945,
+      "durationInFrames": 269,
+      "voiceId": "JBFqnCBsd6RMkjVDRZzb",
+      "startFrame": 3011,
+      "startSeconds": 125.458
+    },
+    {
+      "id": "n08_limite",
+      "speaker": "NARRADOR",
+      "file": "videos/pay-or-die/audio/n08_limite.mp3",
+      "durationSeconds": 14.028,
+      "durationInFrames": 343,
+      "voiceId": "JBFqnCBsd6RMkjVDRZzb",
+      "startFrame": 3280,
+      "startSeconds": 136.667
+    },
+    {
+      "id": "n09_aviao",
+      "speaker": "NARRADOR",
+      "file": "videos/pay-or-die/audio/n09_aviao.mp3",
+      "durationSeconds": 20.924,
+      "durationInFrames": 509,
+      "voiceId": "JBFqnCBsd6RMkjVDRZzb",
+      "startFrame": 3623,
+      "startSeconds": 150.958
+    },
+    {
+      "id": "n10_caveira",
+      "speaker": "NARRADOR",
+      "file": "videos/pay-or-die/audio/n10_caveira.mp3",
+      "durationSeconds": 20.793,
+      "durationInFrames": 506,
+      "voiceId": "JBFqnCBsd6RMkjVDRZzb",
+      "startFrame": 4132,
+      "startSeconds": 172.167
+    },
+    {
+      "id": "n11_conta",
+      "speaker": "NARRADOR",
+      "file": "videos/pay-or-die/audio/n11_conta.mp3",
+      "durationSeconds": 21.133,
+      "durationInFrames": 514,
+      "voiceId": "JBFqnCBsd6RMkjVDRZzb",
+      "startFrame": 4638,
+      "startSeconds": 193.25
+    },
+    {
+      "id": "n12_bitcoin",
+      "speaker": "NARRADOR",
+      "file": "videos/pay-or-die/audio/n12_bitcoin.mp3",
+      "durationSeconds": 5.329,
+      "durationInFrames": 134,
+      "voiceId": "JBFqnCBsd6RMkjVDRZzb",
+      "startFrame": 5152,
+      "startSeconds": 214.667
+    }
+  ]
+}

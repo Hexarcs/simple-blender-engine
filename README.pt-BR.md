@@ -44,6 +44,199 @@ source ./credenciais.txt
 O vídeo final local fica em **`./output/cube_orbit.mp4`**. Há também uma cópia
 do último render remoto em `./output/cube_orbit_remote.mp4`.
 
+A pasta também contém o curta **Pay or Die** (`projects/Pay_or_die/`): quatro
+capítulos Blender com narração ElevenLabs/Piper, pipeline Remotion de áudio e
+documentação de sincronização. O fluxo completo, incluindo como **vibe-codar**
+cena, animação, câmeras e roteiro, está na seção seguinte.
+
+## Pay or Die — fluxo completo do curta
+
+`projects/Pay_or_die/` é um curta de **3 min 43 s** montado a partir de quatro
+capítulos Blender e 25 cenas de narração. O pipeline gera
+`projects/Pay_or_die/pague_ou_morra.mp4` em **1280×720, 24 fps, 5.366 frames**,
+H.264/AAC. Os mesmos passos servem para qualquer filme novo.
+
+### Princípio central: o áudio é o relógio mestre
+
+A narração é gerada primeiro e medida com `ffprobe`. Cada cena ganha uma
+duração em frames e um `startFrame` acumulado em `meta.json`; as cenas Blender
+são então re-timadas para esses números. **Nunca** edite frames à mão — mude o
+roteiro e regenere o áudio.
+
+```text
+roteiro (video.config.json)
+   └─ TTS (ElevenLabs ou Piper)
+        └─ ffprobe mede cada arquivo
+             └─ meta.json: segundos → frames → startFrame
+                  └─ sync_chN.py re-tima o .blend e cria marcadores de câmera
+                       └─ render 4 capítulos → concat → mux da narração
+```
+
+### 1. Pré-requisitos
+
+- Blender 4.5.9 — `./.blender/` local ou o nó remoto com GPU (veja
+  [`REMOTE_RENDER.md`](REMOTE_RENDER.md)).
+- Node.js 18+ e `npm install`.
+- `ffmpeg` e `ffprobe` no `PATH`.
+- Para a voz final, uma chave ElevenLabs em um `.env` não versionado:
+
+```bash
+cp .env.example .env
+chmod 600 .env
+${EDITOR:-nano} .env      # preencha ELEVENLABS_API_KEY=sk_...
+```
+
+Para um rascunho grátis e offline, use o Piper: não precisa de chave. Os
+scripts apontam por padrão para uma instalação de referência; defina
+`PIPER_BIN` e `PIPER_MODEL` no `.env` (veja `.env.example`) ou passe
+`--piper-bin` / `--piper-model` se a sua estiver em outro lugar.
+
+### 2. Escrever ou editar o roteiro
+
+O roteiro fica em `src/videos/pay-or-die/video.config.json`. Cada item de
+`scenes[]` tem `id`, `speaker`, `voiceId` opcional e o texto em `narration`. A
+config define `fps` (24) e `paddingFrames` (6); ela **não** guarda durações.
+
+### 3. Gerar e medir a narração
+
+```bash
+npm run audio -- pay-or-die          # ElevenLabs (consome créditos; usa cache)
+npm run audio:local -- pay-or-die    # Piper (offline, grátis, uma voz)
+```
+
+Isso grava `public/videos/pay-or-die/audio/*.mp3` (ou `.wav` no Piper) e
+reescreve `src/videos/pay-or-die/meta.json`. Arquivos existentes ≥ 4 KB são
+reaproveitados; use `--force` só quando o texto mudar. O áudio gerado é
+ignorado pelo Git.
+
+### 4. Construir as quatro cenas sincronizadas
+
+Cada capítulo tem um `.blend` de origem e um script `bpy` de sincronização. O
+script define 24 fps, 1280×720, marcadores de câmera, ações re-timadas e salva
+um arquivo `*_sync.blend` ao lado da cena de origem.
+
+| Capítulo | `.blend` de origem | Script | Frames |
+|---|---|---|---:|
+| 1. A cobrança | `projects/burocratic_harassment/burocratic_harassment.blend` | `scripts/sync_ch1.py` | 1.377 |
+| 2. A polícia | `projects/police_coercion/police_coercion.blend` | `scripts/sync_ch2.py` | 1.399 |
+| 3. Os tanques | `projects/house_tank_repel/market_tanks.blend` | `scripts/sync_ch3.py` | 927 |
+| 4. O bombardeio | `projects/house_bomb/house_bomb_sunset.blend` | `scripts/sync_ch4.py` | 1.663 |
+
+```bash
+for n in 1 2 3 4; do
+  case $n in
+    1) src=projects/burocratic_harassment/burocratic_harassment.blend ;;
+    2) src=projects/police_coercion/police_coercion.blend ;;
+    3) src=projects/house_tank_repel/market_tanks.blend ;;
+    4) src=projects/house_bomb/house_bomb_sunset.blend ;;
+  esac
+  ./.blender/runtime/blender -b "$src" --python "scripts/sync_ch$n.py"
+done
+```
+
+No nó remoto, troque `./.blender/runtime/blender` por
+`/usr/local/bin/blender` e copie os `*_sync.blend` gerados.
+
+### 5. Renderizar e codificar cada capítulo
+
+Os scripts de sincronização deixam a cena em PNG. Renderize para uma pasta
+temporária e codifique em H.264. Ajuste a lista `blends` se re-timar um
+capítulo.
+
+```bash
+blends=(
+  projects/burocratic_harassment/burocratic_harassment_sync.blend
+  projects/police_coercion/police_coercion_sync.blend
+  projects/house_tank_repel/market_tanks_sync.blend
+  projects/house_bomb/house_bomb_sunset_sync.blend
+)
+for i in 0 1 2 3; do
+  n=$((i + 1))
+  out=/tmp/pay_or_die/ch$n
+  mkdir -p "$out"
+  ./.blender/runtime/blender -b "${blends[$i]}" -o "$out/frame_" -a
+  ffmpeg -y -framerate 24 -start_number 1 -i "$out/frame_%04d.png" \
+    -c:v libx264 -preset medium -crf 18 -pix_fmt yuv420p \
+    -movflags +faststart -an "projects/Pay_or_die/chapters/ch$n.mp4"
+done
+```
+
+### 6. Concatenar os capítulos
+
+```bash
+(cd projects/Pay_or_die/chapters && \
+  ffmpeg -y -f concat -safe 0 -i concat.txt -c copy video_completo.mp4)
+```
+
+O `concat.txt` lista `ch1.mp4` … `ch4.mp4` relativos à própria pasta. O
+resultado tem 5.366 frames / 223,58 s.
+
+### 7. Concatenar a narração e fazer o mux
+
+O filme tem **80 frames (3,333 s) de introdução silenciosa**: o carro da Receita
+chega antes da primeira fala. Monte uma faixa de narração na ordem de
+`meta.json`, preenchendo cada cena com silêncio até `durationInFrames / fps`
+(assim a faixa tem exatamente `totalFrames / fps` segundos), e atrase o áudio
+em 3,333 s:
+
+```bash
+node scripts/concat-audio.mjs pay-or-die \
+  projects/Pay_or_die/narracao_completa.mp3
+
+ffmpeg -y -i projects/Pay_or_die/chapters/video_completo.mp4 \
+  -itsoffset 3.333 -i projects/Pay_or_die/narracao_completa.mp3 \
+  -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 192k -shortest \
+  projects/Pay_or_die/pague_ou_morra.mp4
+```
+
+Exportações opcionais para redes sociais (por exemplo, um corte vertical
+1080×1920 a 1,3×) são geradas localmente a partir desse master. Todos os `.mp4`
+são ignorados pelo Git; só scripts, `.blend` de origem e documentos são
+versionados.
+
+### Vibe-codar um filme novo
+
+Você não precisa editar o Blender à mão. Descreva o resultado e deixe um agente
+de código escrever os scripts `bpy` e o JSON. Bons prompts citam geometria,
+personagens, iluminação, taxa de quadros e os planos de câmera, e pedem scripts
+reproduzíveis (um de construção por cena, um de sincronização por capítulo).
+
+**Pedir a cena**
+
+> Crie uma cena Blender nova em `projects/minha_historia/` usando um script
+> `bpy` salvo em `scripts/build_minha_historia.py`. Inclua [cenário, objetos e
+> personagens de `assets/characters/kaykit-adventurers/`], [iluminação e clima]
+> e um chão. Salve o `.blend`, configure 1280×720, 24 fps, Eevee, e faça o
+> script ser idempotente para reconstruir a cena do zero.
+
+**Pedir animação e troca de câmeras**
+
+> Escreva `scripts/sync_minha_historia.py` para
+> `projects/minha_historia/minha_historia.blend`. Configure 24 fps e 1280×720 e
+> crie estes planos: frames 1–80 plano geral; 81–260 dois-shot na porta;
+> 261–520 close no comerciante; 521–700 insert do papel. Use câmeras com
+> `TRACK_TO` e marcadores de timeline em cada corte, re-time as ações
+> existentes para esses intervalos e salve `minha_historia_sync.blend`. Mantenha
+> o áudio como relógio mestre.
+
+**Pedir um roteiro que atenda à sua ideia**
+
+> Escreva um curta de 3–4 minutos sobre [sua ideia]. Use um narrador e dois
+> personagens com vozes distintas. Mantenha o tom [seco / irônico / caloroso].
+> Gere um `video.config.json` com `fps: 24`, `paddingFrames: 6` e um array
+> `scenes[]` em que cada cena tem `id`, `speaker`, `voiceId` e `narration`. Não
+> invente durações; a etapa de TTS as mede. Depois rode
+> `npm run audio:local -- <slug>` para eu ouvir um rascunho grátis antes de
+> gastar créditos da ElevenLabs.
+
+**Iterar barato**
+
+1. Gere um rascunho grátis com Piper (`npm run audio:local -- <slug>`).
+2. Renderize apenas os 3–5 segundos alterados para conferir o timing.
+3. Ajuste marcadores de câmera ou gestos no script de sincronização.
+4. Quando o corte funcionar, regenere com ElevenLabs, renderize os capítulos
+   finais, concatene e faça o mux da narração.
+
 ## Render local ou remoto
 
 ```bash
