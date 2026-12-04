@@ -1,0 +1,92 @@
+{
+  "id": "CofreFendido",
+  "slug": "cofre-fendido",
+  "title": "O Cofre Fendido e o Grão de Ouro",
+  "width": 1080,
+  "height": 1920,
+  "fps": 24,
+  "paddingFrames": 6,
+  "audioDir": "videos/cofre-fendido/audio",
+  "metaFile": "src/videos/cofre-fendido/meta.json",
+  "voice": {
+    "id": "JBFqnCBsd6RMkjVDRZzb",
+    "model": "eleven_multilingual_v2"
+  },
+  "outro": {
+    "frames": 0
+  },
+  "scenes": [
+    {
+      "id": "c1_s1_abertura",
+      "speaker": "Narrador",
+      "voiceId": "JBFqnCBsd6RMkjVDRZzb",
+      "narration": "No Reino de Alto-Trono, o Castelo não esperava a colheita terminar. Criou um pagamento dividido onde cada moeda passava primeiro pelo bolso do rei."
+    },
+    {
+      "id": "c1_s2_balcao",
+      "speaker": "Tobias",
+      "voiceId": "iP95p4xoKVk53GoZ742B",
+      "narration": "Foram doze horas no forno e na bigorna para entregar este lote. A moeda é sua, Clotilde, mas o suor que moldou o ferro foi meu."
+    },
+    {
+      "id": "c1_s3_corte",
+      "speaker": "Clotilde",
+      "voiceId": "EXAVITQu4vr4xnSDxMaL",
+      "narration": "Eu estendo o pagamento para você, Tobias, só que o pagamento dividido do palácio já engoliu a parte dele antes mesmo de tocar a sua mão."
+    },
+    {
+      "id": "c2_s1_chegada",
+      "speaker": "Narrador",
+      "voiceId": "JBFqnCBsd6RMkjVDRZzb",
+      "narration": "A porta da oficina rangeu e o Meirinho Galvão entrou arrastando o livro de taxas, de olho no som metálico do pagamento."
+    },
+    {
+      "id": "c2_s2_cobranca",
+      "speaker": "Galvao",
+      "voiceId": "onwK4e9ZLuTAKqWW03F9",
+      "narration": "Nada de confiar no produtor ao fim do mês. Com o pagamento dividido, o tributo cai direto na arca do Castelo no exato instante da troca."
+    },
+    {
+      "id": "c2_s3_resposta",
+      "speaker": "Tobias",
+      "voiceId": "iP95p4xoKVk53GoZ742B",
+      "narration": "Você leva a sua fatia sem nem cheirar a fuligem, e eu fico devendo ao moinho e ao carvoeiro com o caixa seco."
+    },
+    {
+      "id": "c3_s1_luxo",
+      "speaker": "Narrador",
+      "voiceId": "JBFqnCBsd6RMkjVDRZzb",
+      "narration": "Enquanto o artesão contava moedas minguadas, salões de mármore abriam novas fontes de vinho, tapeçarias novas e banquetes sem fim."
+    },
+    {
+      "id": "c3_s2_desabafo",
+      "speaker": "Clotilde",
+      "voiceId": "EXAVITQu4vr4xnSDxMaL",
+      "narration": "O mais amargo não é o preço da mesa, Galvão. É impor um pagamento dividido que trata quem produz como ladrão em potencial."
+    },
+    {
+      "id": "c3_s3_ironia",
+      "speaker": "Galvao",
+      "voiceId": "onwK4e9ZLuTAKqWW03F9",
+      "narration": "Confiança atrasa o banquete, minha senhora. O pagamento dividido garante que o candelabro de ouro nunca falte no salão norte."
+    },
+    {
+      "id": "c4_s1_virada",
+      "speaker": "Narrador",
+      "voiceId": "JBFqnCBsd6RMkjVDRZzb",
+      "narration": "Naquela noite, Tobias guardou uma chave de cobre e abriu um livro de registro que nenhum pagamento dividido conseguia fatiar no meio do caminho."
+    },
+    {
+      "id": "c4_s2_pagamento",
+      "speaker": "Tobias",
+      "voiceId": "iP95p4xoKVk53GoZ742B",
+      "narration": "Quando o pagamento vem direto para mim em Bitcoin, o valor chega inteiro. Ninguém rasga o meu caixa antes de eu pagar quem trabalhou comigo."
+    },
+    {
+      "id": "c4_s3_moral",
+      "speaker": "Narrador",
+      "voiceId": "JBFqnCBsd6RMkjVDRZzb",
+      "narration": "Moral da história: com Bitcoin, se você achar que o tributo é justo, ainda pode pagar seus impostos por conta própria. Só não será humilhado pelo pagamento dividido."
+    }
+  ]
+}

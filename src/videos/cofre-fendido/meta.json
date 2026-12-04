@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 2,
+  "slug": "cofre-fendido",
+  "title": "O Cofre Fendido e o Grão de Ouro",
+  "fps": 24,
+  "paddingFrames": 6,
+  "outroFrames": 0,
+  "engine": "piper",
+  "modelId": "piper",
+  "voiceId": "pt_BR-faber-medium",
+  "lengthScale": 1,
+  "sentenceSilence": 0.25,
+  "generatedAt": "2026-12-03T20:16:27.218Z",
+  "narrationFrames": 2217,
+  "totalFrames": 2217,
+  "totalSeconds": 92.375,
+  "scenes": [
+    {
+      "id": "c1_s1_abertura",
+      "speaker": "Narrador",
+      "file": "videos/cofre-fendido/audio/c1_s1_abertura.wav",
+      "durationSeconds": 8.307,
+      "durationInFrames": 206,
+      "startFrame": 0,
+      "startSeconds": 0
+    },
+    {
+      "id": "c1_s2_balcao",
+      "speaker": "Tobias",
+      "file": "videos/cofre-fendido/audio/c1_s2_balcao.wav",
+      "durationSeconds": 8.017,
+      "durationInFrames": 199,
+      "startFrame": 206,
+      "startSeconds": 8.583
+    },
+    {
+      "id": "c1_s3_corte",
+      "speaker": "Clotilde",
+      "file": "videos/cofre-fendido/audio/c1_s3_corte.wav",
+      "durationSeconds": 7.094,
+      "durationInFrames": 177,
+      "startFrame": 405,
+      "startSeconds": 16.875
+    },
+    {
+      "id": "c2_s1_chegada",
+      "speaker": "Narrador",
+      "file": "videos/cofre-fendido/audio/c2_s1_chegada.wav",
+      "durationSeconds": 6.188,
+      "durationInFrames": 155,
+      "startFrame": 582,
+      "startSeconds": 24.25
+    },
+    {
+      "id": "c2_s2_cobranca",
+      "speaker": "Galvao",
+      "file": "videos/cofre-fendido/audio/c2_s2_cobranca.wav",
+      "durationSeconds": 7.947,
+      "durationInFrames": 197,
+      "startFrame": 737,
+      "startSeconds": 30.708
+    },
+    {
+      "id": "c2_s3_resposta",
+      "speaker": "Tobias",
+      "file": "videos/cofre-fendido/audio/c2_s3_resposta.wav",
+      "durationSeconds": 5.793,
+      "durationInFrames": 146,
+      "startFrame": 934,
+      "startSeconds": 38.917
+    },
+    {
+      "id": "c3_s1_luxo",
+      "speaker": "Narrador",
+      "file": "videos/cofre-fendido/audio/c3_s1_luxo.wav",
+      "durationSeconds": 7.535,
+      "durationInFrames": 187,
+      "startFrame": 1080,
+      "startSeconds": 45
+    },
+    {
+      "id": "c3_s2_desabafo",
+      "speaker": "Clotilde",
+      "file": "videos/cofre-fendido/audio/c3_s2_desabafo.wav",
+      "durationSeconds": 7.007,
+      "durationInFrames": 175,
+      "startFrame": 1267,
+      "startSeconds": 52.792
+    },
+    {
+      "id": "c3_s3_ironia",
+      "speaker": "Galvao",
+      "file": "videos/cofre-fendido/audio/c3_s3_ironia.wav",
+      "durationSeconds": 7.17,
+      "durationInFrames": 179,
+      "startFrame": 1442,
+      "startSeconds": 60.083
+    },
+    {
+      "id": "c4_s1_virada",
+      "speaker": "Narrador",
+      "file": "videos/cofre-fendido/audio/c4_s1_virada.wav",
+      "durationSeconds": 7.21,
+      "durationInFrames": 180,
+      "startFrame": 1621,
+      "startSeconds": 67.542
+    },
+    {
+      "id": "c4_s2_pagamento",
+      "speaker": "Tobias",
+      "file": "videos/cofre-fendido/audio/c4_s2_pagamento.wav",
+      "durationSeconds": 7.413,
+      "durationInFrames": 184,
+      "startFrame": 1801,
+      "startSeconds": 75.042
+    },
+    {
+      "id": "c4_s3_moral",
+      "speaker": "Narrador",
+      "file": "videos/cofre-fendido/audio/c4_s3_moral.wav",
+      "durationSeconds": 9.399,
+      "durationInFrames": 232,
+      "startFrame": 1985,
+      "startSeconds": 82.708
+    }
+  ]
+}

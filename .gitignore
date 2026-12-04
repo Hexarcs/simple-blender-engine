@@ -53,3 +53,17 @@ out/
 # Sistema
 .DS_Store
 tmp/
+
+# Piper TTS local (instalação gerada — não versionar)
+tools/
+
+# Previews de teste de render (gerados)
+preview_*.png
+_thumb.png
+
+# Versões intermediárias de cenas (manter apenas as finais e as fontes)
+projects/cofre_fendido/**/*_cut.blend
+projects/cofre_fendido/**/*_decor.blend
+
+# Áudio de cena do cofre-fendido (regenerável; só a faixa final é versionada)
+public/videos/cofre-fendido/audio/
